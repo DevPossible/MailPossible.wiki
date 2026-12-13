@@ -10,25 +10,19 @@ Archive, Trash and Spam use the folders the server marks for them. If the server
 
 ## Gmail
 
-Gmail signs in with Google, using your own Google Cloud OAuth client. Set it up once under **Settings › Sign-in services › Google**:
-
-- On the **desktop**, create a client of type **Desktop app**. Google returns to MailPossible on this computer.
-- On a **server**, create a **Web application** client whose authorised redirect address is your site's address followed by `/oauth/callback/google`, for example `https://mail.example.com/oauth/callback/google`. Fill in **Redirect address** only if a proxy changes the address the browser sees.
-
-Then press **Sign in with Google** on the Accounts page and allow access. The account appears when you have.
+Gmail signs in with Google, using your own Google Cloud application, and is read over IMAP or the Gmail API. Set it up once under **Providers › Google**, then press **Sign in with Google**. See [Gmail and Google Workspace](Provider-Google).
 
 ## Outlook and Microsoft 365
 
-Outlook signs in with a code. It needs an Entra (Azure) app registration that allows public client flows:
-
-- **Create the app registration for me** under **Settings › Sign-in services › Microsoft** makes one. Sign in with the code shown as someone allowed to register apps in your work or school directory; the registration is made and its ID saved. If MailPossible apps exist already, you can use one, replace it, or make another.
-- Or make it yourself in the Azure portal and paste its **Application (client) ID**.
-
-Then press **Sign in with Microsoft** on the Accounts page, open the address shown, and enter the code.
+Outlook signs in with a code, using your own app registration, and is read over IMAP or Microsoft Graph. Set it up once under **Providers › Microsoft**, then press **Sign in with Microsoft**. See [Outlook.com and Microsoft 365](Provider-Microsoft).
 
 ## Nylas
 
-One Nylas application reaches many mailboxes through one API key. Under **Settings › Sign-in services › Nylas**, save the API key and region, then list the mailboxes and tick the ones to process. Unticking a mailbox switches its account off rather than deleting it, so its history stays.
+One Nylas application reaches many mailboxes through one API key. See [Nylas](Provider-Nylas).
+
+## Other providers
+
+[Yahoo](Provider-Yahoo), [AOL](Provider-AOL), [iCloud](Provider-iCloud), [Fastmail](Provider-Fastmail), [Zoho](Provider-Zoho), [GMX](Provider-GMX), [Proton Mail](Provider-Proton) and [any other IMAP server](Provider-IMAP).
 
 ## Signing in again
 

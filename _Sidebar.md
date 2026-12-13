@@ -8,6 +8,17 @@
 **Use MailPossible**
 
 - [Mail Accounts](Mail-Accounts)
+  - [Gmail](Provider-Google)
+  - [Outlook and Microsoft 365](Provider-Microsoft)
+  - [Nylas](Provider-Nylas)
+  - [Generic IMAP](Provider-IMAP)
+  - [Yahoo](Provider-Yahoo)
+  - [AOL](Provider-AOL)
+  - [iCloud](Provider-iCloud)
+  - [Fastmail](Provider-Fastmail)
+  - [Zoho](Provider-Zoho)
+  - [GMX](Provider-GMX)
+  - [Proton Mail](Provider-Proton)
 - [AI Models](AI-Models)
 - [Rules and Senders](Rules-and-Senders)
 - [Review and History](Review-and-History)

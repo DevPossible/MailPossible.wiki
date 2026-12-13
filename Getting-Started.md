@@ -39,7 +39,7 @@ The number beside **Review** in the navigation is how many messages are waiting 
 
 ## Keeping the desktop app running
 
-The desktop app processes mail only while it runs. Under **Settings › App › Window**:
+The desktop app processes mail only while it runs. Under **Settings › General › Window**:
 
 - **Start MailPossible when I sign in** starts it in the notification area, or minimized on a desktop without one. On Windows it is the same setting as MailPossible's entry in Task Manager's **Startup apps**: turning it off there shows here as off, and turning it on here turns it back on there. Uninstalling MailPossible removes it.
 - **Keep running in the notification area when the window is closed** hides the window instead of quitting. Open it again from the icon, or by starting MailPossible again; quit from the icon's menu.

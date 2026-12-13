@@ -2,6 +2,10 @@
 
 ## Container
 
+The [Docker Hub image](https://hub.docker.com/r/devpossible/mailpossible) runs on Linux amd64.
+Use `latest` for the newest published image or replace it with a version from the
+[tags list](https://hub.docker.com/r/devpossible/mailpossible/tags) to pin a release.
+
 ```sh
 docker run -d --name mailpossible --restart unless-stopped \
   -p 127.0.0.1:8443:8443 -v mailpossible-data:/app/data \
@@ -46,7 +50,7 @@ Remove the old container first (`docker rm -f mailpossible`; the volume stays), 
 
 The old version served plain HTTP on port 5000. This one serves HTTPS on 8443, so point your proxy at `https://…:8443`, or set `MAILPOSSIBLE_WEB_PORT`.
 
-If `MAILPOSSIBLE_OAUTH_GOOGLE_REDIRECT_URI` names the old `http://…:5000/oauth/callback/google`, change it to the address you now open MailPossible at, with the same `/oauth/callback/google` path, both in your compose file and in the Google Cloud console. The variable fills an empty setting only, so if the container has already started with the old one, change it under **Settings › Sign-in services** too.
+If `MAILPOSSIBLE_OAUTH_GOOGLE_REDIRECT_URI` names the old `http://…:5000/oauth/callback/google`, change it to the address you now open MailPossible at, with the same `/oauth/callback/google` path, both in your compose file and in the Google Cloud console. The variable fills an empty setting only, so if the container has already started with the old one, change it under **Providers › Google** too.
 
 The image checks its own health: `mailpossible healthcheck` asks the server's `/health`. An old compose file's `healthcheck:` that runs `curl` on port 5000 now fails, since the image has no curl; remove it, or run `["CMD", "/usr/local/bin/mailpossible", "healthcheck"]` instead.
 

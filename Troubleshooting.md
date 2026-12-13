@@ -28,7 +28,7 @@ The server's own certificate lasts two years and a start in its last 30 days mak
 
 The **Processing** panel at the top of the dashboard says what is happening, and the **Activity** card below it shows each step. An account that cannot be fetched is listed at the foot of the Activity card with the error until it fetches again, with a **Fix it** link; so is an AI model that is blocked or cannot be reached. **Next check for mail** says when the accounts are next looked at, and **Sync now** looks at once.
 
-A Gmail or Outlook account also needs your own sign-in client under **Settings › Sign-in services**. A database imported from the .NET app does not bring it along, since the .NET app kept it in its configuration file, not in its database.
+A Gmail or Outlook account also needs your own sign-in client under **Providers › Google** or **Providers › Microsoft**. A database imported from the .NET app does not bring it along, since the .NET app kept it in its configuration file, not in its database.
 
 ## Getting help
 
