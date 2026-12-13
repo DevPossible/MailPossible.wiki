@@ -8,9 +8,9 @@ Nylas is an inexpensive paid service that connects to mailboxes for you. You kee
 2. Create an API key.
 3. In MailPossible, under **Providers › Nylas**, enter the key and choose the same region. Press **Test the key**.
 4. In the Nylas dashboard, connect each mailbox. Each is a *grant*. To connect Gmail or Microsoft mailboxes, Nylas may ask you to set up a connector with your own provider application; its documentation says how.
-5. Press **List mailboxes**, tick the ones to process and press **Apply**. They appear on the **Accounts** page.
+5. Under **Link Nylas Mailboxes**, press **List mailboxes**, tick the ones to process and press **Link**. They appear on the **Accounts** page.
 
-Unticking a mailbox switches its account off and keeps its history.
+The linked mailboxes are listed in the same panel. **Remove** beside one unlinks it: its account is switched off and keeps its history; delete it on the **Accounts** page to remove that too. **Refresh available accounts** lists the mailboxes connected in Nylas since, ready to link.
 
 ## Troubleshooting
 
