@@ -8,12 +8,16 @@ Use `latest` for the newest published image or replace it with a version from th
 
 ### With Docker Desktop
 
+Docker Desktop's **Run** button does not fill in the port or the volume for you: an image cannot set
+them, so fill them in yourself.
+
 1. Search for `devpossible/mailpossible` in Docker Desktop and pull it.
 2. Select **Run** and open **Optional settings**:
    - **Container name**: `mailpossible`.
-   - **Host port**: `8443`.
-   - **Volumes**: host path `mailpossible-data`, container path `/app/data`. Name the volume: an
-     unnamed one is left behind when you replace the container to update, with your accounts in it.
+   - **Host port**: `8443`. Left empty, the container runs but no browser can reach it.
+   - **Volumes**: host path `mailpossible-data`, container path `/app/data`. Name the volume: left
+     empty, Docker makes an unnamed one, and replacing the container to update starts you again
+     from nothing (see [Troubleshooting](Troubleshooting) if that happened).
 3. Select **Run**, then open the container's **Logs** tab. It shows a setup code.
 4. Open <https://localhost:8443>, accept the certificate (see below) and enter the code.
 
@@ -22,10 +26,39 @@ Use `latest` for the newest published image or replace it with a version from th
 ```sh
 docker run -d --name mailpossible --restart unless-stopped \
   -p 127.0.0.1:8443:8443 -v mailpossible-data:/app/data \
+  --add-host host.docker.internal:host-gateway \
   --cap-drop ALL --security-opt no-new-privileges \
   devpossible/mailpossible:latest
 docker logs mailpossible
 ```
+
+### With Docker Compose
+
+Save this as `compose.yaml` and run `docker compose up -d`, then `docker compose logs mailpossible`
+for the setup code:
+
+```yaml
+services:
+  mailpossible:
+    image: devpossible/mailpossible:latest
+    container_name: mailpossible
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8443:8443"
+    environment:
+      - TZ=America/Chicago
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - mailpossible-data:/app/data
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+volumes:
+  mailpossible-data:
+    name: mailpossible-data
+```
+
+### The certificate, the port and settings
 
 Open <https://localhost:8443>. The server makes its own certificate, so the browser asks you to accept it the first time. It lasts two years; a start in its last 30 days makes a new one, which the browser asks you to accept again. To use your own certificate, mount it and set `MAILPOSSIBLE_TLS_CERT` and `MAILPOSSIBLE_TLS_KEY`.
 
@@ -55,7 +88,17 @@ These set a setting the first time only, while it is still empty; after that, wh
 
 If a variable is wrong, the container stops and its log lists every problem.
 
-To update, pull the new image and replace the container. Your data stays in the volume.
+### Updating
+
+Your data is in the volume, so an update replaces only the container:
+
+- **Docker Desktop**: pull the new image, stop and delete the `mailpossible` container, and run the
+  new image with the same settings, including the volume `mailpossible-data`.
+- **Command line**: `docker pull devpossible/mailpossible:latest`, `docker rm -f mailpossible`, then
+  the same `docker run` as before.
+- **Compose**: `docker compose pull` and `docker compose up -d`.
+
+Models installed with **Install and use** are in the volume too, so they are not downloaded again.
 
 ### Coming from the .NET version
 
@@ -77,15 +120,19 @@ docker run --rm -v mailpossible-data:/app/data devpossible/mailpossible:latest  
 
 ### AI models in a container
 
-- **On the container's CPU**: under **Language Models**, **Install and use** downloads llama.cpp and
-  the models recommended for the memory the container has into the data volume, and runs them. They
-  start again with the container. A container reaches no graphics card through Docker Desktop, so
-  answers take a few seconds each.
+- **On the container's CPU**: **Install and use**, on the **Language Models** or **Decisions Model**
+  page, downloads llama.cpp, the C libraries it needs (about 6 MB, from Debian) and both recommended
+  models into the data volume, and runs them. They start again with the container. Docker Desktop
+  passes no graphics card to a container, so the AI model takes about 15 seconds a message; the
+  Decisions model, which takes most of a minute on a CPU, is asked only when the AI model is unsure.
+  The two models need about 8 GB of disk and 9 GB of memory, on top of 2 GB kept for the system;
+  with less, the AI model is set up alone, in about 2.5 GB.
 - **Ollama on the same computer** is found at `http://host.docker.internal:11434` without settings.
-  On Linux, the `compose.yaml` here maps that name; with `docker run`, add
-  `--add-host host.docker.internal:host-gateway`.
-- **A graphics card**: run a model server beside the container, such as llama.cpp's server with the
-  `local-llm` profile in `compose.yaml`, and choose the OpenAI-compatible engine at its address.
+  Docker Desktop knows that name; on Linux, add `--add-host host.docker.internal:host-gateway` to
+  `docker run`, or `extra_hosts` in compose (both examples above have it). Until a model is set up,
+  the log warns once at start that Ollama cannot be reached; that is expected.
+- **A graphics card**: run a model server beside the container, such as llama.cpp's server image
+  with GPU support, and choose the OpenAI-compatible engine at its address.
 
 ## Windows
 
@@ -106,6 +153,19 @@ sudo apt install ./MailPossible-Debian-amd64.deb
 ```sh
 sudo dnf install ./MailPossible-Fedora-x86_64.rpm
 ```
+
+## Linux updates and signatures
+
+The app tells you when a newer version is out and installs it for you with apt or dnf, asking for your password. It installs only a package signed with DevPossible's release key, checked against the `.sig` file published beside each package.
+
+The packages also carry a GPG signature, made with the key in `MailPossible-signing-key.asc` on the release page. To check the Fedora package before installing it:
+
+```sh
+sudo rpm --import MailPossible-signing-key.asc
+rpm -K MailPossible-Fedora-x86_64.rpm
+```
+
+Any download can be checked against `SHA256SUMS` from the same release: `sha256sum -c --ignore-missing SHA256SUMS`.
 
 ## Backing up
 

@@ -2,7 +2,7 @@
 
 ## First run of the server
 
-On its first start the server writes a setup code to its log:
+On its first start the server writes a setup code to its log. In Docker Desktop, open the container's **Logs** tab; from the command line:
 
 ```sh
 docker logs mailpossible

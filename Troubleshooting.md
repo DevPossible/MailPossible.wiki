@@ -6,7 +6,26 @@ The server made its own certificate, which browsers do not know. Accept it once,
 
 ## I lost the setup code
 
-Run `docker logs mailpossible`; the code is printed on every start until the account exists.
+Run `docker logs mailpossible`, or open the container's **Logs** tab in Docker Desktop; the code is printed on every start until the account exists.
+
+## The container runs but the page does not open
+
+The container's port is not published to the computer. In Docker Desktop, the container list shows no port beside it. Delete the container and run the image again with **Host port** `8443` under **Optional settings**, or `-p 127.0.0.1:8443:8443` with `docker run`, and the same volume. Open `https://`, not `http://`.
+
+## My accounts were gone after an update
+
+The first container kept its data in an unnamed volume, and the new one got a new, empty one. The old volume is still there unless it was removed: in Docker Desktop's **Volumes** list, or with `docker volume ls`, it is one named with a long string of letters and digits. Copy it into a named volume and run the container with that:
+
+```sh
+docker volume create mailpossible-data
+docker run --rm -v <old-volume>:/from:ro -v mailpossible-data:/to busybox cp -a /from/. /to/
+```
+
+Then delete the new container and run it again with the volume `mailpossible-data` at `/app/data`. From then on, updates keep your data.
+
+## The log says Ollama at host.docker.internal cannot be reached
+
+No AI model is set up yet, so MailPossible tries Ollama on the computer running Docker. Set one up under **Language Models**: **Install and use** runs the models in the container, or start Ollama on the computer. On Linux, the container finds the computer only with `--add-host host.docker.internal:host-gateway` (or `extra_hosts` in compose).
 
 ## "The database was written by a newer version of MailPossible"
 
