@@ -6,6 +6,19 @@ The [Docker Hub image](https://hub.docker.com/r/devpossible/mailpossible) runs o
 Use `latest` for the newest published image or replace it with a version from the
 [tags list](https://hub.docker.com/r/devpossible/mailpossible/tags) to pin a release.
 
+### With Docker Desktop
+
+1. Search for `devpossible/mailpossible` in Docker Desktop and pull it.
+2. Select **Run** and open **Optional settings**:
+   - **Container name**: `mailpossible`.
+   - **Host port**: `8443`.
+   - **Volumes**: host path `mailpossible-data`, container path `/app/data`. Name the volume: an
+     unnamed one is left behind when you replace the container to update, with your accounts in it.
+3. Select **Run**, then open the container's **Logs** tab. It shows a setup code.
+4. Open <https://localhost:8443>, accept the certificate (see below) and enter the code.
+
+### From the command line
+
 ```sh
 docker run -d --name mailpossible --restart unless-stopped \
   -p 127.0.0.1:8443:8443 -v mailpossible-data:/app/data \
@@ -62,9 +75,17 @@ If the old database was kept somewhere else, set `MAILPOSSIBLE_DB_PATH` to it. I
 docker run --rm -v mailpossible-data:/app/data devpossible/mailpossible:latest   import /app/data/mailpossible.db --original-path /data/mailpossible.db
 ```
 
-### A model beside the container
+### AI models in a container
 
-The image holds no model runtime. Point MailPossible at a model server you already run, or start llama.cpp's server beside it with the `local-llm` profile in `compose.yaml`.
+- **On the container's CPU**: under **Language Models**, **Install and use** downloads llama.cpp and
+  the models recommended for the memory the container has into the data volume, and runs them. They
+  start again with the container. A container reaches no graphics card through Docker Desktop, so
+  answers take a few seconds each.
+- **Ollama on the same computer** is found at `http://host.docker.internal:11434` without settings.
+  On Linux, the `compose.yaml` here maps that name; with `docker run`, add
+  `--add-host host.docker.internal:host-gateway`.
+- **A graphics card**: run a model server beside the container, such as llama.cpp's server with the
+  `local-llm` profile in `compose.yaml`, and choose the OpenAI-compatible engine at its address.
 
 ## Windows
 
