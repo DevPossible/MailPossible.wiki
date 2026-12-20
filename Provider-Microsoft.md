@@ -1,5 +1,7 @@
 # Outlook.com and Microsoft 365
 
+> Connecting Outlook through [Maton](Provider-Maton) is recommended: it needs no app registration. This page is for signing in with your own registration instead.
+
 Microsoft opens mailboxes to registered applications. You register your own in a Microsoft directory, once; MailPossible signs in as it. It can reach any mailbox whose owner signs in and consents.
 
 ## IMAP or Microsoft Graph

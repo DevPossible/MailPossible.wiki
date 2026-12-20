@@ -1,5 +1,7 @@
 # Gmail and Google Workspace
 
+> Connecting Gmail through [Maton](Provider-Maton) is recommended: it needs no Google Cloud application. This page is for signing in with your own application instead.
+
 Google lets a program into a mailbox only through an application it knows about. You register your own, once, in the Google Cloud console; MailPossible then signs in as that application. One application serves every address you can sign in as.
 
 ## IMAP or the Gmail API

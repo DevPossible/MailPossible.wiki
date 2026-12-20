@@ -14,6 +14,8 @@ A rule matches when all its conditions hold, and runs its actions. Rules run in 
 | **After analysis** | after the model | yes | the message, the spam check and the model's answer |
 | **After the decision** | once the decision is made | no; adds notifications, flags and read state | everything, including the final decision |
 
+Conditions can test the subject, the sender, its name or domain, the body, the folder, any header, and **to**: every address the mail was sent or copied to. A rule on **to** can file mail sent to an alias of the mailbox, such as `support@`, on its own.
+
 A before-analysis rule can **skip the model** for the mail it matches, when its action is certain, and can skip the later rules.
 
 Actions include delete, trash, archive, move, spam, mark read or unread, star, notify, send to review, and adjusting the confidence. Actions that cannot go together, such as delete and move, are refused.

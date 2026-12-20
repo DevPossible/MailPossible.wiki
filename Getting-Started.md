@@ -19,7 +19,7 @@ The desktop app has no sign-in: it opens straight to MailPossible.
 A first start with no mail accounts opens **Setup**, which walks through three steps. Each saves as you go, so you can leave and come back:
 
 1. **Model**: where the language model runs. See [AI Models](AI-Models).
-2. **Mail account**: connect the mailbox to sort. See [Mail Accounts](Mail-Accounts).
+2. **Mail account**: connect the mailbox to sort. For Gmail and Outlook, connecting through [Maton](Provider-Maton) is recommended; the step links to Maton's and Nylas's sites to create an account. See [Mail Accounts](Mail-Accounts).
 3. **Safety**: how careful MailPossible should be.
    - **Start in dry run** decides and records what would happen, but acts on nothing. History shows each decision, so you can see how it does first.
    - **Ask before deleting** sends anything the model would delete to review instead.

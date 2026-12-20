@@ -1,5 +1,7 @@
 # Nylas
 
+> [Maton](Provider-Maton) is now the recommended way to connect Gmail and Outlook. Nylas remains supported. To move a mailbox to Maton, press **Remove** beside it under **Providers › Nylas**, then link it under **Providers › Maton**; its history is kept.
+
 Nylas is an inexpensive paid service that connects to mailboxes for you. You keep one Nylas application, connect mailboxes to it, and give MailPossible its API key. It has its own plans, and your mail passes through its service.
 
 ## Set it up

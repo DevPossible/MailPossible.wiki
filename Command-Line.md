@@ -22,7 +22,7 @@ docker exec mailpossible mailpossible account list
 Notes:
 
 - `process` runs its own cycle in the command's process; `--skip-llm` uses rules and sender lists only, and `--skip-actions` (or `--dry-run`) decides without acting.
-- `account add` adds IMAP accounts; Gmail, Outlook and Nylas are added by signing in.
+- `account add` adds IMAP accounts; Gmail, Outlook, Maton and Nylas are added by signing in.
 - A web password set with `init` takes effect when the server next starts.
 - Commands work while the app runs. It sees changed rules and settings at once, and changed senders within five minutes.
 - `db export` writes a copy of the whole database, readable by its owner only. `--file -` writes it to the output instead, for a backup taken through `docker exec`.

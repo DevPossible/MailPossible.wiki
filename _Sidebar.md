@@ -8,6 +8,7 @@
 **Use MailPossible**
 
 - [Mail Accounts](Mail-Accounts)
+  - [Maton (recommended)](Provider-Maton)
   - [Gmail](Provider-Google)
   - [Outlook and Microsoft 365](Provider-Microsoft)
   - [Nylas](Provider-Nylas)

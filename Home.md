@@ -6,7 +6,7 @@ MailPossible sorts your email with a language model you choose. It runs as a web
 
 ## What it does
 
-- Watches IMAP, Gmail and Outlook accounts (the last two over IMAP or their own APIs), and mailboxes connected through Nylas.
+- Watches IMAP, Gmail and Outlook accounts (the last two over IMAP or their own APIs), and Gmail and Outlook mailboxes connected through Maton (recommended) or Nylas.
 - Sorts each message: archive, move to a folder, mark as spam, delete or keep, with a category, an urgency and a short summary.
 - Uses a model on a server you name, or one it runs on this computer.
 - Runs your rules before and after the model, and puts uncertain decisions in a review queue.
@@ -26,8 +26,8 @@ Connect only accounts you own or are authorized to manage.
 | --- | --- |
 | [Installing](Installing) | The container, Windows, Debian and Fedora; updating. |
 | [Getting Started](Getting-Started) | First run, setup and the dashboard. |
-| [Mail Accounts](Mail-Accounts) | IMAP, Gmail, Outlook and Nylas. |
-| [Gmail](Provider-Google), [Microsoft](Provider-Microsoft), [Nylas](Provider-Nylas), [Generic IMAP](Provider-IMAP) | Setting up each way of reaching your mail. |
+| [Mail Accounts](Mail-Accounts) | Maton (recommended for Gmail and Outlook), IMAP, Gmail, Outlook and Nylas. |
+| [Maton](Provider-Maton) (recommended), [Gmail](Provider-Google), [Microsoft](Provider-Microsoft), [Nylas](Provider-Nylas), [Generic IMAP](Provider-IMAP) | Setting up each way of reaching your mail. |
 | [AI Models](AI-Models) | Choosing where the model runs; models for this computer. |
 | [Rules and Senders](Rules-and-Senders) | Sender lists, rules, export and import. |
 | [Review and History](Review-and-History) | Deciding what MailPossible was unsure of; history and the queue. |

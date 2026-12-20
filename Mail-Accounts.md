@@ -2,6 +2,12 @@
 
 The **Accounts** page lists the mailboxes MailPossible sorts. The free edition processes one; see [Free and Licensed](Free-and-Licensed). An account added beyond that is kept, switched off. Each row shows when the account was last checked and how much of its mail is processed and waiting; **Sync** checks it for new mail now rather than at its next check.
 
+**For Gmail and Outlook, connect through [Maton](Provider-Maton).** It is the recommended way: one Maton API key, and no application of your own to register with Google or Microsoft. The other ways below remain supported.
+
+## Maton (recommended)
+
+Maton keeps the sign-ins for Gmail and Outlook mailboxes, so neither needs your own Google or Microsoft application. Set it up once under **Providers › Maton** with one API key, then connect and link each mailbox there. The **Accounts** page's **Connect Gmail or Outlook through Maton** button opens it. See [Maton](Provider-Maton).
+
 ## IMAP
 
 **Add IMAP account** takes the server, port, user name and password. **Test sign-in** checks them before saving, and **Choose from the server's folders** picks the folders to watch. With TLS off, MailPossible uses STARTTLS when the server offers it.
@@ -18,7 +24,7 @@ Outlook signs in with a code, using your own app registration, and is read over 
 
 ## Nylas
 
-One Nylas application reaches many mailboxes through one API key. See [Nylas](Provider-Nylas).
+One Nylas application reaches many mailboxes through one API key. It is still supported, but Maton is now recommended in its place. See [Nylas](Provider-Nylas).
 
 ## Other providers
 
