@@ -42,7 +42,7 @@ Search by sender, name or subject, and narrow by account, outcome and dates. **E
 
 ## Queue
 
-The **Queue** page shows mail waiting to be decided and the actions waiting to be carried out on the mail server, such as moves and deletes. A failed action is retried, then marked failed; you can retry or cancel it there. With more than one account, the list can be narrowed to one.
+The **Queue** page shows mail waiting to be decided and the actions waiting to be carried out on the mail server, such as moves and deletes. When the mail service is down or the connection drops, an action is tried again after 1, 5 and 15 minutes, then 1 and 3 hours, whether you chose it or MailPossible did; meanwhile History shows it as **Trying again** or **Queued**. Only an automatic action that still fails, or that the mail service refuses outright, goes to review. One you chose is marked failed on the Queue page, where you can retry or cancel it. With **Tries before a message goes to review** at 0, nothing is tried again. With more than one account, the list can be narrowed to one.
 
 ## Keeping history
 
