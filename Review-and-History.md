@@ -4,7 +4,21 @@
 
 A message waits for review when the model is not sure enough to act alone, when it would delete and **Ask before deleting** is on, or when a rule sends it there. Each shows what MailPossible suggests and why.
 
-For each message you can accept the suggestion, archive, move to spam, delete, file it under a category, or leave it where it is. You can also teach MailPossible: trust or block the sender, block the whole domain, or remember a category for the sender or domain. **Requeue all** sends everything waiting back to be decided again.
+Waiting mail is grouped by domain, then by address. Each row has two sets of icons; point at one to see what it does.
+
+- **This message** decides that message once: accept the suggestion, file it under a category, archive it, leave it in place, move it to spam, or delete it.
+- **This sender / domain** makes a rule: always file the sender's mail under a category, trust or block the sender, or always file or block the whole domain. It covers everything waiting from them now and all their new mail.
+
+A rule for an address outranks one for its domain. To send a shop's mail to Promotions but its invoices to Finance, file `invoice@shop.com` always under Finance and the domain `shop.com` always under Promotions. A domain rule also outranks what MailPossible learned by itself about an address there.
+
+### Many messages at once
+
+- The heading of a domain or sender with several messages has the same icons, for all of them.
+- Tick messages, or a heading to take its whole group, and use the icons in the bar at the top. **Shift**+click ticks a range. The senders and domains icons there make one rule for each sender or domain you ticked.
+- Type in the filter to narrow the list, then tick the box at the top left to take everything it shows. Only messages the filter shows are acted on.
+- Click a suggested action or category to take it for that message. **Shift**+click makes it the rule for the sender: it is done now to everything waiting from them, and to their new mail from then on. A suggested spam blocks the sender.
+
+Deleting, and blocking a domain or several senders, asks first. The two icons at the top right send everything waiting back to be decided again, and clear the list without acting on the mail.
 
 ## History
 
@@ -14,7 +28,7 @@ For each message you can accept the suggestion, archive, move to spam, delete, f
 
 Every message gets a quick spam check before the models see it. Besides the wording, links and sender, it reads what your mail provider found when the message arrived: a failed **DMARC** or **SPF** check means the message was not sent by the domain it claims to come from, and a provider that rates a message spam is believed. It also catches a common trick: a From line with no address, or one naming two senders, to show you one sender while the message comes from another. Such a message is shown as **no address in the From line**, with the address it was really sent from, and that address is the one sender lists and **Block sender** use.
 
-A message's details list what the check found under its score. Both models are told the same, so they weigh it in their answers; a high enough score marks the message spam whatever they say.
+A message's details list what the check found under its score. Both models are told the same, so they weigh it in their answers; a high enough score marks the message spam whatever they say. Mail from a sender you trust is never marked as spam; if it looks like phishing, it waits for review.
 
 Opening a message shows its **Outcome** first: what was done, after rules and sender lists had their say. Below it is what the models answered, laid out by how many answers there were:
 

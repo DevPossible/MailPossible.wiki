@@ -21,7 +21,7 @@ Nearly 90 tools, each described to the agent when it connects. A read-only agent
 | Area | Looks | Changes |
 | --- | --- | --- |
 | Processing | Status, dashboard counts | Turn processing off or on, stop the cycle under way, check mail now |
-| Review | The waiting messages, counts by action and confidence | Accept, archive, spam, delete or file a message, or every message from its sender; trust or block a sender or domain; send everything back or clear the list |
+| Review | The waiting messages, counts by action and confidence | Accept, archive, spam, delete or file a message, several at once, or every message from its sender; trust or block a sender or domain; send everything back or clear the list |
 | History and queues | Search the history, one message's details, the processing and action queues | Process messages again, cancel or retry queue items and actions, empty a queue, delete history rows |
 | Rules and senders | Rules, sender lists, what a rule can test, which recent messages a rule would match | Add, change, import, turn on or off and delete rules and sender list entries |
 | Categories | Every category with its folder | Add, change and delete categories |
